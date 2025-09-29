@@ -1,0 +1,144 @@
+================== Sun Sep 28 18:30:01 UTC 2025 ====================
+***********************************************************************
+*                     U.S. Department of Commerce                     *
+*           National Oceanic and Atmospheric Administration           *
+*            Great Lakes Environmental Research Laboratory            *
+***********************************************************************
+You are accessing a U.S. Government information system, which includes: 
+1) this computer, 2) this computer network, 3) all Government-furnished 
+computers connected to this network, and 4) all Government-furnished 
+devices and storage media attached to this network or to a computer on 
+this network. You understand and consent to the following: you may 
+access this information system for authorized use only; unauthorized 
+use of the system is prohibited and subject to criminal and civil 
+penalties; you have no reasonable expectation of privacy regarding any 
+communication or data transiting or stored on this information system 
+at any time and/or any lawful Government purpose, the Government may 
+monitor, intercept, audit, and search and seize any communication or 
+data transiting or stored this information system; and any 
+communications or data transiting or stored on this information system 
+may be disclosed or used for any lawful Government purpose.
+
+This information system may contain Controlled Unclassified Information 
+(CUI) that is subject to safeguarding or dissemination controls in 
+accordance with law, regulation, or Government-wide policy. Accessing 
+and using this system indicates your understanding of this warning.
+***********************************************************************
+receiving incremental file list
+2025/09/
+2025/09/g202526400.lwm
+2025/09/g202526500.lwm
+2025/09/g202526600.lwm
+2025/09/g202526700.lwm
+2025/09/g202526800.lwm
+2025/09/g202526900.lwm
+
+sent 723 bytes  received 244,488 bytes  44,583.82 bytes/sec
+total size is 11,666,655  speedup is 47.58
+updating the intermediate files...
+[1] 9
+[1] "superior"
+[1] "miHuron"
+[1] "clair"
+[1] "erie"
+[1] "ontario"
+updating the monthly files...
+[1] "superior"
+            dts    wlev
+3838 2025-04-01 183.156
+3839 2025-05-01 183.303
+3840 2025-06-01 183.347
+3841 2025-07-01 183.456
+3842 2025-08-01 183.520
+3843 2025-09-01 183.522
+[1] "miHuron"
+            dts    wlev
+1983 2025-04-01 176.291
+1984 2025-05-01 176.389
+1985 2025-06-01 176.426
+1986 2025-07-01 176.496
+1987 2025-08-01 176.471
+1988 2025-09-01 176.369
+[1] "clair"
+            dts    wlev
+1528 2025-04-01 175.147
+1529 2025-05-01 175.231
+1530 2025-06-01 175.281
+1531 2025-07-01 175.313
+1532 2025-08-01 175.261
+1533 2025-09-01 175.147
+[1] "erie"
+            dts    wlev
+1984 2025-04-01 174.347
+1985 2025-05-01 174.460
+1986 2025-06-01 174.476
+1987 2025-07-01 174.469
+1988 2025-08-01 174.363
+1989 2025-09-01 174.219
+[1] "ontario"
+            dts   wlev
+1984 2025-04-01 74.781
+1985 2025-05-01 74.975
+1986 2025-06-01 75.078
+1987 2025-07-01 75.023
+1988 2025-08-01 74.855
+1989 2025-09-01 74.719
+updating the daily files...
+[1] "superior"
+[1] "miHuron"
+[1] "clair"
+[1] "erie"
+[1] "ontario"
+pushing to webserver
+***********************************************************************
+*                     U.S. Department of Commerce                     *
+*           National Oceanic and Atmospheric Administration           *
+*            Great Lakes Environmental Research Laboratory            *
+***********************************************************************
+You are accessing a U.S. Government information system, which includes: 
+1) this computer, 2) this computer network, 3) all Government-furnished 
+computers connected to this network, and 4) all Government-furnished 
+devices and storage media attached to this network or to a computer on 
+this network. You understand and consent to the following: you may 
+access this information system for authorized use only; unauthorized 
+use of the system is prohibited and subject to criminal and civil 
+penalties; you have no reasonable expectation of privacy regarding any 
+communication or data transiting or stored on this information system 
+at any time and/or any lawful Government purpose, the Government may 
+monitor, intercept, audit, and search and seize any communication or 
+data transiting or stored this information system; and any 
+communications or data transiting or stored on this information system 
+may be disclosed or used for any lawful Government purpose.
+
+This information system may contain Controlled Unclassified Information 
+(CUI) that is subject to safeguarding or dissemination controls in 
+accordance with law, regulation, or Government-wide policy. Accessing 
+and using this system indicates your understanding of this warning.
+***********************************************************************
+sending incremental file list
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/." failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/dailyObservations" failed: Operation not permitted (1)
+./
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/lakewide" failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/mGauge" failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/monthlyForecasts" failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/records" failed: Operation not permitted (1)
+dailyObservations/
+dailyObservations/clair_daily.txt
+dailyObservations/erie_daily.txt
+dailyObservations/miHuron_daily.txt
+dailyObservations/ontario_daily.txt
+dailyObservations/superior_daily.txt
+lakewide/
+mGauge/
+mGauge/clair_master.txt
+mGauge/erie_master.txt
+mGauge/miHuron_master.txt
+mGauge/ontario_master.txt
+mGauge/superior_master.txt
+monthlyForecasts/
+records/
+
+sent 14,795 bytes  received 3,055 bytes  35,700.00 bytes/sec
+total size is 404,018  speedup is 22.63
+rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1189) [sender=3.1.3]

@@ -1,0 +1,57 @@
+#!/bin/Rscript
+# download the file from USACE url
+options(download.file.method='curl', download.file.extra='-k -L') # required to avoid certs issues
+fc_file <- 'fc.tmp'
+dir_out <- '/mnt/projects/hydroforge/dashboard_react/data/monthlyForecasts'
+download.file('https://lre-wm.usace.army.mil/ForecastData/BulletinGraphics/coord.o', dest=fc_file, quiet=T)
+
+format(Sys.time(),'========================== %c =======================')
+
+# define dates
+mons <- scan(fc_file,skip=1, what='character', nlines=1)
+dts <- as.Date(paste(mons,'01'), format='%b %d')
+mm <- as.numeric(format(dts, '%m'))
+
+
+# detect new year
+sel <- mm < mm[1]
+if(any(sel)) dts[sel] <- as.Date(sapply(dts[sel], function(x) seq(x, by='year', length=2)[2]))
+
+
+#stop()
+#dts <- dts-365
+
+# old way wasn't working
+#sel <- dts < Sys.Date() # all forecast dates should be in the future...
+#sel[1] <- F             #  ...except the current month!
+#dts[sel] <- dts[sel] + 365 # modify dates that are into the new year (366 for leap year)
+print(dts)
+
+# define upper and lower 95% bounds (not upper/lowerCASE!)
+upper <- read.table(fc_file, skip=9, head=F, nrows=5, row.names=1)/1e2
+lower <- read.table(fc_file, skip=15, head=F, nrows=5, row.names=1)/1e2
+names(upper) <- dts 
+names(lower) <- dts
+dat <- cbind(t(lower), t(upper))
+
+
+# print a specific lake to the corresponding file
+prnt <- function(short,long){
+	subdat <- dat[,grep(short,colnames(dat))]
+	write.table(format(subdat, digits=5, nsmall=2), quote=F, col.names=F, sep='\t', file=sprintf('%s/%s_fc.txt', dir_out, long))
+	# print out for dbg)
+	#print(long)
+	#write.table(format(subdat, digits=5, nsmall=2), quote=F, col.names=F, sep='\t', file='')
+}
+
+# doit
+prnt('Sup', 'superior')
+prnt('M-H', 'miHuron')
+prnt('StC','clair')
+prnt('Eri','erie')
+prnt('Ont','ontario')
+
+# rm temp file and push fc text files to husky
+#file.remove(fc_file)
+system('/mnt/projects/hydroforge/dashboard_react/backend/utils/push2husky.sh')
+
