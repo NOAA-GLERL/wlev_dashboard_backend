@@ -4,7 +4,8 @@ library(zoo)
 dir_out <- '/mnt/projects/hydroforge/dashboard_react/data/monthlyForecasts'
 format(Sys.time(),'========================== %c =======================')
 
-dat = read.csv('https://lre-wm.usace.army.mil/ForecastData/BulletinGraphics/CoordForecast.csv', skip=3, strip=T)
+#dat = read.csv('https://lre-wm.usace.army.mil/ForecastData/BulletinGraphics/CoordForecast.csv', skip=3, strip=T)
+dat = read.csv('https://water.usace.army.mil/office/lre/docs/mboglwl/CoordForecast.csv', skip=3, strip=T)
 dts =  as.Date(as.yearmon(unique(dat$Date)))
 print(dts)
 

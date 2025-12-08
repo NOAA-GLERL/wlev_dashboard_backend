@@ -53,7 +53,7 @@ update_lk <- function(lk, annual=F){
 	print(dat[nrow(dat),]) # print the last line (current year)
 
 	# 3. write table back out 
-	#fn = '' # for dbg just print to screen
+	fn = '' # for dbg just print to screen
 	cat(sprintf('%s\n',hdr), file=fn, sep='\t', append=F) # write header to file
 	cat(c('year', names(dat)), file=fn, sep='\t',append=T) # write colnames here to avoid warn
 	cat('\n', file=fn, append=T) # add newline
@@ -80,7 +80,7 @@ for (lk in lks) update_lk(lk)
 jday <- as.numeric(format(Sys.Date(),'%j'))
 if (jday < 7){ 
 	for (lk in lks) update_lk(lk, annual=T)
-sup <- update_lk('superior')
+#sup <- update_lk('superior')
 }
 
 

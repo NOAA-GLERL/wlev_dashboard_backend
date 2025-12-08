@@ -1,4 +1,4 @@
-================== Sun Sep 28 18:30:01 UTC 2025 ====================
+================== Mon Dec 8 18:30:02 UTC 2025 ====================
 ***********************************************************************
 *                     U.S. Department of Commerce                     *
 *           National Oceanic and Atmospheric Administration           *
@@ -25,70 +25,38 @@ accordance with law, regulation, or Government-wide policy. Accessing
 and using this system indicates your understanding of this warning.
 ***********************************************************************
 receiving incremental file list
-2025/09/
-2025/09/g202526400.lwm
-2025/09/g202526500.lwm
-2025/09/g202526600.lwm
-2025/09/g202526700.lwm
-2025/09/g202526800.lwm
-2025/09/g202526900.lwm
+2025/12/
+2025/12/g202533500.lwm
+2025/12/g202533600.lwm
+2025/12/g202533700.lwm
+2025/12/g202533800.lwm
+2025/12/g202533900.lwm
+2025/12/g202534000.lwm
 
-sent 723 bytes  received 244,488 bytes  44,583.82 bytes/sec
-total size is 11,666,655  speedup is 47.58
+sent 691 bytes  received 246,143 bytes  19,746.72 bytes/sec
+total size is 11,743,431  speedup is 47.58
 updating the intermediate files...
 [1] 9
 [1] "superior"
-[1] "miHuron"
-[1] "clair"
-[1] "erie"
-[1] "ontario"
+Error in read.table(fin, head = T, colClasses = c("Date", "numeric")) : 
+  no lines available in input
+Calls: process_lk -> read.table
+Execution halted
 updating the monthly files...
 [1] "superior"
-            dts    wlev
-3838 2025-04-01 183.156
-3839 2025-05-01 183.303
-3840 2025-06-01 183.347
-3841 2025-07-01 183.456
-3842 2025-08-01 183.520
-3843 2025-09-01 183.522
-[1] "miHuron"
-            dts    wlev
-1983 2025-04-01 176.291
-1984 2025-05-01 176.389
-1985 2025-06-01 176.426
-1986 2025-07-01 176.496
-1987 2025-08-01 176.471
-1988 2025-09-01 176.369
-[1] "clair"
-            dts    wlev
-1528 2025-04-01 175.147
-1529 2025-05-01 175.231
-1530 2025-06-01 175.281
-1531 2025-07-01 175.313
-1532 2025-08-01 175.261
-1533 2025-09-01 175.147
-[1] "erie"
-            dts    wlev
-1984 2025-04-01 174.347
-1985 2025-05-01 174.460
-1986 2025-06-01 174.476
-1987 2025-07-01 174.469
-1988 2025-08-01 174.363
-1989 2025-09-01 174.219
-[1] "ontario"
-            dts   wlev
-1984 2025-04-01 74.781
-1985 2025-05-01 74.975
-1986 2025-06-01 75.078
-1987 2025-07-01 75.023
-1988 2025-08-01 74.855
-1989 2025-09-01 74.719
+Error in read.table(fin, colClasses = c("Date", "numeric"), head = T) : 
+  no lines available in input
+Calls: process_lk -> read.table
+Execution halted
 updating the daily files...
 [1] "superior"
-[1] "miHuron"
-[1] "clair"
-[1] "erie"
-[1] "ontario"
+Error in 1:max(which(!is.na(dat$daily))) : 
+  result would be too long a vector
+Calls: process_lk -> [ -> [.data.frame
+In addition: Warning message:
+In max(which(!is.na(dat$daily))) :
+  no non-missing arguments to max; returning -Inf
+Execution halted
 pushing to webserver
 ***********************************************************************
 *                     U.S. Department of Commerce                     *
@@ -124,21 +92,16 @@ rsync: [generator] chgrp "/hump/wlevels/dashboard/data/mGauge" failed: Operation
 rsync: [generator] chgrp "/hump/wlevels/dashboard/data/monthlyForecasts" failed: Operation not permitted (1)
 rsync: [generator] chgrp "/hump/wlevels/dashboard/data/records" failed: Operation not permitted (1)
 dailyObservations/
-dailyObservations/clair_daily.txt
-dailyObservations/erie_daily.txt
-dailyObservations/miHuron_daily.txt
-dailyObservations/ontario_daily.txt
-dailyObservations/superior_daily.txt
 lakewide/
 mGauge/
-mGauge/clair_master.txt
-mGauge/erie_master.txt
-mGauge/miHuron_master.txt
-mGauge/ontario_master.txt
-mGauge/superior_master.txt
 monthlyForecasts/
+monthlyForecasts/clair_fc.txt
+monthlyForecasts/erie_fc.txt
+monthlyForecasts/miHuron_fc.txt
+monthlyForecasts/ontario_fc.txt
+monthlyForecasts/superior_fc.txt
 records/
 
-sent 14,795 bytes  received 3,055 bytes  35,700.00 bytes/sec
-total size is 404,018  speedup is 22.63
+sent 2,886 bytes  received 170 bytes  2,037.33 bytes/sec
+total size is 393,867  speedup is 128.88
 rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1189) [sender=3.1.3]
