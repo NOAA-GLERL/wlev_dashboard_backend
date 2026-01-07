@@ -8,11 +8,15 @@ record_fn <- '/mnt/projects/hydroforge/dashboard_react/data/dailyObservations/re
 this_yr <- as.numeric(format(Sys.Date(), '%Y'))
 last_yr <- this_yr - 1
 
+print(this_yr)
 mondays <- c(31, 28, 30, 31, 31, 30, 31, 30, 31, 31, 30, 31) # days in month ;)
+mm_dd = data.frame(date=format(seq.Date('2001-01-01','2001-12-31'),'%m-%d')) # use for forcing a full data.frame
+
 
 prec <- 3
 
 lks <- c('superior', 'miHuron', 'clair', 'erie', 'ontario')
+#lks <- c('miHuron', 'clair', 'erie', 'ontario')
 #lk <- lks[1]
 
 process_lk <- function(lk){
@@ -28,36 +32,39 @@ process_lk <- function(lk){
     dat <- read.table(fin, colClasses=c('Date','numeric'), col.names=c('date','daily'), skip=1)
 	dat <- dat[1:max(which(!is.na(dat$daily))),] # remove trailing missing values
 
+	# 0. READ IN ALL THE DATA IN VECTOR FORMAT
 	#dat$daily <- dat$daily/1e3
 	dat$mon <- format(dat$date, '%m')
 	dat$year <- format(dat$date, '%Y')
 	last <- dat[dat$year == last_yr,c('date','daily','mon')] 
 	this <- dat[dat$year == this_yr,c('date','daily','mon')] 
 	
-	# process last year (derive monthly and annual mean and overwrite the mon/year columns)
+	# 1. EXTRACT/PROCESS **LAST** YEAR 
 	mon <- aggregate(last$daily, by=list(last$mon), mean, na.rm=T)
-	rep_days <- as.numeric(table(last$mon)) # use this instead of "mondays" above in case days are missing
-	last$mon <- round(rep(mon$x, times=rep_days), digits=prec)
 	last$daily <- round(last$daily, digits=prec)
-	#ann <- mean(last$daily, na.rm=T)
-#	last$year <- rep(ann, times=nrow(last))
 	last$date <- format(last$date, '%m-%d')
+	last = merge(last, mm_dd, by='date', all=T) # JAK jan26; force full year in case of missing days
+	last$mon <- round(rep(mon$x, times=mondays), digits=prec)
 
-
-	# process this year (derive monthly and annual mean and overwrite the mon/year columns)
+	# 2. EXTRACT/PROCESS **THIS** YEAR  (more complicated b/c it's always partial)
 	mon <- aggregate(this$daily, by=list(this$mon), mean, na.rm=T)
-	rep_days <- as.numeric(table(this$mon)) # use this instead of "mondays" above in case days are missing
-	this$mon <- round(rep(mon$x, times=rep_days), digits=prec)
 	this$daily <- round(this$daily, digits=prec)
-	#ann <- mean(this$daily, na.rm=T)
-#	this$year <- rep(ann, times=nrow(this))
+	#this$mon <- round(rep(mon$x, times=rep_days), digits=prec)
 	this$date <- format(this$date, '%m-%d')
+	this = this[c('date','daily')]
+	#this = merge(this, mm_dd, by='date', all=T) # JAK jan26; force full year
+	# generate monthly avg values (repeated 28-31 times) for each month up until the present
+	this_mon = data.frame(mon=round(rep(mon$x, times=mondays[1:max(as.numeric(mon[,1]))]), digits=prec))
+	this_mon$date = mm_dd[1:nrow(this_mon),'date']
+	this = merge(this, this_mon, by='date', all=T) # JAK jan26; force full year
 
 	# combine stats for last and this year to write out 
+    #out <- merge(last, this, by='date', all=T, suffix=c('_prior','_current'))
     out <- merge(last, this, by='date', all=T, suffix=c('_prior','_current'))
 	#return(out) # for debug
 	out <- out[out$date!='02-29',] # remove leap year
 
+	#print(out)
 	# read in records from text file and append to out
 	rec <- read.table(record_fn, head=T)
 	rec <- rec[,c(1,grep(lk3,names(rec)))] # subset for lake
@@ -68,7 +75,7 @@ process_lk <- function(lk){
 	
 	# write file out
 	fout <- sprintf('%s/%s_daily.txt', dir_out, lk)
-#	fout <- '' # dbg write to stdout instead
+	fout <- '' # dbg write to stdout instead
 	write.table(format(out, digits=prec+3, nsmall=prec), quote=F, row.names=F, file=fout, sep='\t')
 }
 

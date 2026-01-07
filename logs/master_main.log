@@ -1,107 +1,88 @@
-================== Mon Dec 8 18:30:02 UTC 2025 ====================
-***********************************************************************
-*                     U.S. Department of Commerce                     *
-*           National Oceanic and Atmospheric Administration           *
-*            Great Lakes Environmental Research Laboratory            *
-***********************************************************************
-You are accessing a U.S. Government information system, which includes: 
-1) this computer, 2) this computer network, 3) all Government-furnished 
-computers connected to this network, and 4) all Government-furnished 
-devices and storage media attached to this network or to a computer on 
-this network. You understand and consent to the following: you may 
-access this information system for authorized use only; unauthorized 
-use of the system is prohibited and subject to criminal and civil 
-penalties; you have no reasonable expectation of privacy regarding any 
-communication or data transiting or stored on this information system 
-at any time and/or any lawful Government purpose, the Government may 
-monitor, intercept, audit, and search and seize any communication or 
-data transiting or stored this information system; and any 
-communications or data transiting or stored on this information system 
-may be disclosed or used for any lawful Government purpose.
-
-This information system may contain Controlled Unclassified Information 
-(CUI) that is subject to safeguarding or dissemination controls in 
-accordance with law, regulation, or Government-wide policy. Accessing 
-and using this system indicates your understanding of this warning.
-***********************************************************************
+================== Wed Jan 7 14:30:01 UTC 2026 ====================
 receiving incremental file list
-2025/12/
-2025/12/g202533500.lwm
-2025/12/g202533600.lwm
-2025/12/g202533700.lwm
-2025/12/g202533800.lwm
-2025/12/g202533900.lwm
-2025/12/g202534000.lwm
 
-sent 691 bytes  received 246,143 bytes  19,746.72 bytes/sec
-total size is 11,743,431  speedup is 47.58
+sent 521 bytes  received 245,753 bytes  164,182.67 bytes/sec
+total size is 11,776,149  speedup is 47.82
 updating the intermediate files...
 [1] 9
 [1] "superior"
-Error in read.table(fin, head = T, colClasses = c("Date", "numeric")) : 
-  no lines available in input
-Calls: process_lk -> read.table
-Execution halted
+[1] "miHuron"
+[1] "clair"
+[1] "erie"
+[1] "ontario"
 updating the monthly files...
 [1] "superior"
-Error in read.table(fin, colClasses = c("Date", "numeric"), head = T) : 
-  no lines available in input
-Calls: process_lk -> read.table
-Execution halted
+            dts    wlev
+3842 2025-08-01 183.520
+3843 2025-09-01 183.521
+3844 2025-10-01 183.470
+3845 2025-11-01 183.395
+3846 2025-12-01 183.302
+3847 2026-01-01 183.267
+[1] "miHuron"
+            dts    wlev
+1987 2025-08-01 176.471
+1988 2025-09-01 176.365
+1989 2025-10-01 176.280
+1990 2025-11-01 176.177
+1991 2025-12-01 176.064
+1992 2026-01-01 176.074
+[1] "clair"
+            dts    wlev
+1532 2025-08-01 175.261
+1533 2025-09-01 175.141
+1534 2025-10-01 175.019
+1535 2025-11-01 174.854
+1536 2025-12-01 174.765
+1537 2026-01-01 174.828
+[1] "erie"
+            dts    wlev
+1988 2025-08-01 174.363
+1989 2025-09-01 174.215
+1990 2025-10-01 174.121
+1991 2025-11-01 174.010
+1992 2025-12-01 173.921
+1993 2026-01-01 173.942
+[1] "ontario"
+            dts   wlev
+1988 2025-08-01 74.855
+1989 2025-09-01 74.713
+1990 2025-10-01 74.555
+1991 2025-11-01 74.503
+1992 2025-12-01 74.445
+1993 2026-01-01 74.485
 updating the daily files...
+[1] 2026
 [1] "superior"
-Error in 1:max(which(!is.na(dat$daily))) : 
-  result would be too long a vector
-Calls: process_lk -> [ -> [.data.frame
-In addition: Warning message:
-In max(which(!is.na(dat$daily))) :
-  no non-missing arguments to max; returning -Inf
-Execution halted
+[1] "miHuron"
+[1] "clair"
+[1] "erie"
+[1] "ontario"
 pushing to webserver
-***********************************************************************
-*                     U.S. Department of Commerce                     *
-*           National Oceanic and Atmospheric Administration           *
-*            Great Lakes Environmental Research Laboratory            *
-***********************************************************************
-You are accessing a U.S. Government information system, which includes: 
-1) this computer, 2) this computer network, 3) all Government-furnished 
-computers connected to this network, and 4) all Government-furnished 
-devices and storage media attached to this network or to a computer on 
-this network. You understand and consent to the following: you may 
-access this information system for authorized use only; unauthorized 
-use of the system is prohibited and subject to criminal and civil 
-penalties; you have no reasonable expectation of privacy regarding any 
-communication or data transiting or stored on this information system 
-at any time and/or any lawful Government purpose, the Government may 
-monitor, intercept, audit, and search and seize any communication or 
-data transiting or stored this information system; and any 
-communications or data transiting or stored on this information system 
-may be disclosed or used for any lawful Government purpose.
-
-This information system may contain Controlled Unclassified Information 
-(CUI) that is subject to safeguarding or dissemination controls in 
-accordance with law, regulation, or Government-wide policy. Accessing 
-and using this system indicates your understanding of this warning.
-***********************************************************************
 sending incremental file list
 rsync: [generator] chgrp "/hump/wlevels/dashboard/data/." failed: Operation not permitted (1)
-rsync: [generator] chgrp "/hump/wlevels/dashboard/data/dailyObservations" failed: Operation not permitted (1)
 ./
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/dailyObservations" failed: Operation not permitted (1)
 rsync: [generator] chgrp "/hump/wlevels/dashboard/data/lakewide" failed: Operation not permitted (1)
 rsync: [generator] chgrp "/hump/wlevels/dashboard/data/mGauge" failed: Operation not permitted (1)
 rsync: [generator] chgrp "/hump/wlevels/dashboard/data/monthlyForecasts" failed: Operation not permitted (1)
 rsync: [generator] chgrp "/hump/wlevels/dashboard/data/records" failed: Operation not permitted (1)
 dailyObservations/
+dailyObservations/clair_daily.txt
+dailyObservations/erie_daily.txt
+dailyObservations/miHuron_daily.txt
+dailyObservations/ontario_daily.txt
+dailyObservations/superior_daily.txt
 lakewide/
 mGauge/
+mGauge/clair_master.txt
+mGauge/erie_master.txt
+mGauge/miHuron_master.txt
+mGauge/ontario_master.txt
+mGauge/superior_master.txt
 monthlyForecasts/
-monthlyForecasts/clair_fc.txt
-monthlyForecasts/erie_fc.txt
-monthlyForecasts/miHuron_fc.txt
-monthlyForecasts/ontario_fc.txt
-monthlyForecasts/superior_fc.txt
 records/
 
-sent 2,886 bytes  received 170 bytes  2,037.33 bytes/sec
-total size is 393,867  speedup is 128.88
+sent 4,191 bytes  received 3,055 bytes  14,492.00 bytes/sec
+total size is 405,224  speedup is 55.92
 rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1189) [sender=3.1.3]

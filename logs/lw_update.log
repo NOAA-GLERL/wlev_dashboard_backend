@@ -1,7 +1,65 @@
-[1] "========================== Mon 08 Dec 2025 03:00:03 PM UTC ======================="
+[1] "========================== Tue 06 Jan 2026 03:00:02 PM UTC ======================="
 [1] "https://lre-wm.usace.army.mil/reports/greatLakes/greatLakesLevelsLastMonth/data10.csv"
 [1] "https://lre-wm.usace.army.mil/reports/greatLakes/greatLakesLevelsThisMonth/data10.csv"
-Error in read.table(fn, skip = 2, row.names = 1, head = T) : 
-  no lines available in input
-Calls: update_lk -> read.table
-Execution halted
+[1] "superior"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 183.24     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "miHuron"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 176.01     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "clair"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 174.83     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "erie"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 173.94     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "ontario"
+       jan   feb   mar   apr   may   jun   jul   aug   sep   oct   nov   dec
+2026 74.47    NA    NA    NA    NA    NA    NA    NA    NA    NA    NA    NA
+[1] "superior"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 183.24     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "updating ANNUAL averages..."
+[1] "miHuron"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 176.01     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "updating ANNUAL averages..."
+[1] "clair"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 174.83     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "updating ANNUAL averages..."
+[1] "erie"
+        jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec
+2026 173.94     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA     NA
+[1] "updating ANNUAL averages..."
+[1] "ontario"
+       jan   feb   mar   apr   may   jun   jul   aug   sep   oct   nov   dec
+2026 74.47    NA    NA    NA    NA    NA    NA    NA    NA    NA    NA    NA
+[1] "updating ANNUAL averages..."
+sending incremental file list
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/." failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/dailyObservations" failed: Operation not permitted (1)
+./
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/lakewide" failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/mGauge" failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/monthlyForecasts" failed: Operation not permitted (1)
+rsync: [generator] chgrp "/hump/wlevels/dashboard/data/records" failed: Operation not permitted (1)
+dailyObservations/
+lakewide/
+lakewide/clair.txt
+lakewide/clair_ann.txt
+lakewide/erie.txt
+lakewide/erie_ann.txt
+lakewide/miHuron.txt
+lakewide/miHuron_ann.txt
+lakewide/ontario.txt
+lakewide/ontario_ann.txt
+lakewide/superior.txt
+lakewide/superior_ann.txt
+mGauge/
+monthlyForecasts/
+records/
+
+sent 3,368 bytes  received 763 bytes  8,262.00 bytes/sec
+total size is 405,224  speedup is 98.09
+rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1189) [sender=3.1.3]

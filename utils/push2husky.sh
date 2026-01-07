@@ -5,5 +5,5 @@ if [[ "$1" == "-n" ]]; then
 elif [[ "$1" == "-d" ]]; then
 	rsync -av --delete /mnt/projects/hydroforge/dashboard_react/data/ husky:/hump/wlevels/dashboard/data
 else
-	rsync -av  /mnt/projects/hydroforge/dashboard_react/data/ husky:/hump/wlevels/dashboard/data
+	rsync -av -e 'ssh -q'  /mnt/projects/hydroforge/dashboard_react/data/ husky:/hump/wlevels/dashboard/data
 fi

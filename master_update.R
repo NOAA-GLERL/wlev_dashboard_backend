@@ -10,7 +10,8 @@ lookback <- 9 # days (add 2 to account for cwdata being ~2 days behind)
 print(lookback)
 
 dts_proc <- seq(Sys.Date()-lookback, Sys.Date(), by=1) # default (use lookback window)
-#dts_proc <- seq(as.Date('2018-12-01'), as.Date('2019-02-01'), by=1)# for retro backfills 
+#dts_proc <- seq(as.Date('2025-11-01'), as.Date('2025-02-01'), by=1)# for retro backfills 
+#dts_proc <- seq(as.Date('2025-11-01'), Sys.Date(), by=1)# for retro backfills 
 
 files_proc <- format(dts_proc, 'g%Y%j00.lwm')
 #print(files_proc) # useful for retro backfills 
@@ -18,6 +19,7 @@ files_proc <- list.files(path=dir_cw, pattern=paste(files_proc, collapse='|'), r
 #print(files_proc) # useful for retro backfills 
 
 lks <- c('superior','miHuron','clair','erie','ontario')
+#lks <- c('miHuron','clair','erie','ontario')
 
 #lk <- 'erie'
 process_lk <- function(lk){

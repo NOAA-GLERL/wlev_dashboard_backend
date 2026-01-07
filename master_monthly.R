@@ -3,6 +3,7 @@ dir_in <- '/mnt/projects/hydroforge/dashboard_react/aux_data/master_out'
 dir_data <- '/mnt/projects/hydroforge/dashboard_react/data/mGauge'
 
 lks <- c('superior','miHuron','clair','erie','ontario')
+#lks <- c('miHuron','clair','erie','ontario')
 
 #lk <- 'erie'
 #for (lk in lks){
